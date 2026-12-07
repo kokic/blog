@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title></title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -151,16 +153,16 @@
 <theme-option name="printer">printer</theme-option>
 </div></nav>
 
-<article><section class="block" data-taxon="Example"><details open><summary id="linear-algebra-rayleigh-quotient-3A"><header><h1><span class="taxon">Example. </span> <a class="slug" href="https://kokic.github.io/blog/linear-algebra/rayleigh-quotient-3A">[rayleigh-quotient-3A]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/linear-algebra/rayleigh-quotient-3A.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">November 5, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p>$\gdef\spaces#1{~ #1 ~}$</p>
+<article><section class="block" data-taxon="Example"><details open><summary id="linear-algebra-rayleigh-quotient-3A"><header><h1><span class="taxon">Example. </span> <a class="slug" href="https://kokic.github.io/blog/linear-algebra/rayleigh-quotient-3A">[rayleigh-quotient-3A]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/linear-algebra/rayleigh-quotient-3A.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">November 5, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span></p>
 <p><span lang="zh">我们要求解问题可以叙述成下面的形式</span></p>
-<p>$$
+<p><span class="math math-display">$$
 F \spaces= \frac{3a^2 + 4ab + 3b^2}{4a^2 + 12ab + 34b^2}, \quad \min_\R F, \quad \max_\R F
-$$</p>
-<p><span lang="zh">这里相应的</span> $A = \scriptsize\begin{pmatrix} 3 &amp; 2 \\ 2 &amp; 3 \end{pmatrix}$, $B = \scriptsize\begin{pmatrix} 4 &amp; ~~6 \\ 6 &amp; 34 \end{pmatrix}$. <span lang="zh">我们首先对</span> $B$ <span lang="zh">进行</span> Cholesky <span lang="zh">分解</span>, <span lang="zh">得到</span> $C = \scriptsize\begin{pmatrix} 2 &amp; 0 \\ 3 &amp; 5 \end{pmatrix}$ <span lang="zh">使得</span> $B = CC^*$. <span lang="zh">接下来通过</span> $C^{-1} A C^*{}^{-1}$ <span lang="zh">求出</span> $D$ <span lang="zh">及其对角化</span> $E$, <span lang="zh">这样就结束了此问题</span>.</p>
-<p>$$
+$$</span></p>
+<p><span lang="zh">这里相应的</span> <span class="math math-inline">$A = \scriptsize\begin{pmatrix} 3 &amp; 2 \\ 2 &amp; 3 \end{pmatrix}$</span>, <span class="math math-inline">$B = \scriptsize\begin{pmatrix} 4 &amp; ~~6 \\ 6 &amp; 34 \end{pmatrix}$</span>. <span lang="zh">我们首先对</span> <span class="math math-inline">$B$</span> <span lang="zh">进行</span> Cholesky <span lang="zh">分解</span>, <span lang="zh">得到</span> <span class="math math-inline">$C = \scriptsize\begin{pmatrix} 2 &amp; 0 \\ 3 &amp; 5 \end{pmatrix}$</span> <span lang="zh">使得</span> <span class="math math-inline">$B = CC^*$</span>. <span lang="zh">接下来通过</span> <span class="math math-inline">$C^{-1} A C^*{}^{-1}$</span> <span lang="zh">求出</span> <span class="math math-inline">$D$</span> <span lang="zh">及其对角化</span> <span class="math math-inline">$E$</span>, <span lang="zh">这样就结束了此问题</span>.</p>
+<p><span class="math math-display">$$
 \begin{aligned}
 D \spaces= \frac14 \begin{pmatrix} ~~~3 &amp; -1 \\ -1 &amp; ~~~\frac35 \end{pmatrix}, ~~
 E \spaces= &amp; \begin{pmatrix} 9-\sqrt{61} &amp; 0 \\ 0 &amp; 9+\sqrt{61} \end{pmatrix} \cdot \frac1{20}  \\ \spaces= &amp;\begin{pmatrix} \min_\R F &amp; 0 \\ 0 &amp; \max_\R F \end{pmatrix} 
 \end{aligned}
-$$</p>
+$$</span></p>
 </details></section><footer></footer></article></div></body></html>

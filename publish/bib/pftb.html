@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>Proofs from THE BOOK</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -158,22 +160,22 @@
   publisher={Springer}
 }
 </code></pre>
-</details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>Backlinks</h1></header></summary><section class="block" data-taxon=""><details ><summary id="pearls-pftb-P005"><header><h1><span class="taxon"></span><span lang="zh">素数无限多与</span> Furstenberg <span lang="zh">拓扑</span> <a class="slug" href="https://kokic.github.io/blog/pearls/pftb-P005">[pftb-P005]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/pftb-P005.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">August 31, 2025</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/bib/pftb" title="Proofs from THE BOOK [bib/pftb]">Proofs from THE BOOK, p. 5</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p>$\gdef\Z{\mathbf{Z}}$
-$\gdef\PP{\mathbf{P}}$</p>
+</details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>Backlinks</h1></header></summary><section class="block" data-taxon=""><details ><summary id="pearls-pftb-P005"><header><h1><span class="taxon"></span><span lang="zh">素数无限多与</span> Furstenberg <span lang="zh">拓扑</span> <a class="slug" href="https://kokic.github.io/blog/pearls/pftb-P005">[pftb-P005]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/pftb-P005.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">August 31, 2025</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/bib/pftb" title="Proofs from THE BOOK [bib/pftb]">Proofs from THE BOOK, p. 5</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\Z{\mathbf{Z}}$</span>
+<span class="math math-inline">$\gdef\PP{\mathbf{P}}$</span></p>
 <p><span lang="zh">此证明由</span> <span class="link external"><a href="https://en.wikipedia.org/wiki/Hillel_Furstenberg" title="Hillel Furstenberg [https://en.wikipedia.org/wiki/Hillel_Furstenberg]">Hillel Furstenberg</a></span> <span lang="zh">于</span> 1955 <span lang="zh">年提出</span> <sup class="footnote-reference" id="pearls_pftb-P005_furstenberg-back"><a href="#pearls_pftb-P005_furstenberg">1</a></sup>, <span lang="zh">收录于</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/pftb" title="Proofs from THE BOOK [bib/pftb]">PFTB, p. 5</a></span>, <span lang="zh">此页配图的说明文字写道</span></p>
 <blockquote>
-<p>Pitching flat rocks, infinitely. $\quad$ <em>(<span lang="zh">掷扁石</span>, <span lang="zh">至无穷远</span>.)</em></p>
+<p>Pitching flat rocks, infinitely. <span class="math math-inline">$\quad$</span> <em>(<span lang="zh">掷扁石</span>, <span lang="zh">至无穷远</span>.)</em></p>
 </blockquote>
-<p><span lang="zh">对</span> $a,b \in \Z, b &gt; 0$, <span lang="zh">令</span> $N_{a,b} = \{ a + nb : n \in \Z \}$. <span lang="zh">每个集合</span> $N_{a,b}$ <span lang="zh">都是正负无界的算术级数</span>. <span lang="zh">如果集合</span> $O \subseteq \Z$ <span lang="zh">满足以下条件之一</span>:</p>
+<p><span lang="zh">对</span> <span class="math math-inline">$a,b \in \Z, b &gt; 0$</span>, <span lang="zh">令</span> <span class="math math-inline">$N_{a,b} = \{ a + nb : n \in \Z \}$</span>. <span lang="zh">每个集合</span> <span class="math math-inline">$N_{a,b}$</span> <span lang="zh">都是正负无界的算术级数</span>. <span lang="zh">如果集合</span> <span class="math math-inline">$O \subseteq \Z$</span> <span lang="zh">满足以下条件之一</span>:</p>
 <ol>
-<li>$O$ <span lang="zh">是空集</span>.</li>
-<li><span lang="zh">对任意的</span> $a \in O$ <span lang="zh">存在</span> $b &gt; 0$ <span lang="zh">使得</span> $N_{a,b} \subseteq O$.</li>
+<li><span class="math math-inline">$O$</span> <span lang="zh">是空集</span>.</li>
+<li><span lang="zh">对任意的</span> <span class="math math-inline">$a \in O$</span> <span lang="zh">存在</span> <span class="math math-inline">$b &gt; 0$</span> <span lang="zh">使得</span> <span class="math math-inline">$N_{a,b} \subseteq O$</span>.</li>
 </ol>
-<p><span lang="zh">则称</span> $O$ <span lang="zh">是开集</span>. <span lang="zh">这些条件保证</span> $O$ <span lang="zh">在</span> $a$ <span lang="zh">点附近</span> “<span lang="zh">稠密</span>”. <span lang="zh">显然</span>, <span lang="zh">开集的并总是开集</span>. <span lang="zh">另外</span>, <span lang="zh">如果</span> $O_1$ <span lang="zh">和</span> $O_2$ <span lang="zh">开</span>, <span lang="zh">则对任意的</span> $a \in O_1 \cap O_2$, $N_{a,b_1} \subseteq O_1$ <span lang="zh">及</span> $N_{a,b_2} \subseteq O_2$, <span lang="zh">都有</span> $a \in N_{a,b_1b_2} \subseteq O_1 \cap O_2$. <span lang="zh">所以开集的有限交也开</span>. <span lang="zh">从而此处定义的开集族的确导出了</span> $\Z$ <span lang="zh">上的一个拓扑</span>. <span lang="zh">随后</span>, <span lang="zh">我们注意</span>:</p>
-<p>   $(\text{A})$ <span lang="zh">每个非空的开集都是无界的</span>, <span lang="zh">显然</span>. <br />
-   $(\text{B})$ <span lang="zh">每个</span> $N_{a,b}$ <span lang="zh">都是既开又闭的</span>. <span lang="zh">因为</span> $N_{a,b} = \mathbb{Z} \setminus \bigcup_{i=1}^{b-1} N_{a+i,b}$, <span lang="zh">这说明</span> $N_{a,b}$ <span lang="zh">是开集的补</span>, <span lang="zh">因而闭</span>.</p>
-<p><span lang="zh">现在我们引出素数</span>. <span lang="zh">对于每个整数</span> $n \neq 1,-1$ <span lang="zh">都有某个素因子</span> $p$ <span lang="zh">使得</span> $n \in N_{0,p}$ <span lang="zh">以及</span> $\Z \setminus \{\pm1\} = \bigcup_{p \in \PP} N_{0,p}$. <span lang="zh">如果</span> $\PP$ <span lang="zh">是有限的</span>, <span lang="zh">那么根据</span> $(\text B)$, $\bigcup_{p \in \PP} N_{0,p}$ <span lang="zh">将是有限个闭集的并</span>, <span lang="zh">所以是闭的</span>. <span lang="zh">进而可以导出</span> $\{\pm1\}$ <span lang="zh">是一个开集</span>, <span lang="zh">这与</span> $(\text A)$ <span lang="zh">矛盾</span>, <span lang="zh">证毕</span>.</p>
-<p><span lang="zh">我们回顾证明</span>, <span lang="zh">不难发现核心是用拓扑解释</span> “<span lang="zh">每个整数都有素因子</span>” <span lang="zh">这件事</span>, <span lang="zh">进而</span> $\bigcup_{p \in \PP} N_{0,p} = \Z \setminus \{\pm1\}$ <span lang="zh">在</span> $\Z$ <span lang="zh">上稠密</span>, <span lang="zh">于是</span> $\PP$ <span lang="zh">绝不可能有限</span>. <span lang="zh">此方法实质利用了算术级数的性质</span>, <span lang="zh">而非拓扑内涵</span>. <span lang="zh">所以也可以翻译成不使用拓扑的版本</span>, <span lang="zh">见</span> Idris D. Mercer <span lang="zh">写的</span> <span class="link external"><a href="http://www.idmercer.com/monthly355-356-mercer.pdf" title="On Furstenberg’s Proof of the Infinitude of Primes [http://www.idmercer.com/monthly355-356-mercer.pdf]">On Furstenberg’s Proof of the Infinitude of Primes</a></span>.</p>
+<p><span lang="zh">则称</span> <span class="math math-inline">$O$</span> <span lang="zh">是开集</span>. <span lang="zh">这些条件保证</span> <span class="math math-inline">$O$</span> <span lang="zh">在</span> <span class="math math-inline">$a$</span> <span lang="zh">点附近</span> “<span lang="zh">稠密</span>”. <span lang="zh">显然</span>, <span lang="zh">开集的并总是开集</span>. <span lang="zh">另外</span>, <span lang="zh">如果</span> <span class="math math-inline">$O_1$</span> <span lang="zh">和</span> <span class="math math-inline">$O_2$</span> <span lang="zh">开</span>, <span lang="zh">则对任意的</span> <span class="math math-inline">$a \in O_1 \cap O_2$</span>, <span class="math math-inline">$N_{a,b_1} \subseteq O_1$</span> <span lang="zh">及</span> <span class="math math-inline">$N_{a,b_2} \subseteq O_2$</span>, <span lang="zh">都有</span> <span class="math math-inline">$a \in N_{a,b_1b_2} \subseteq O_1 \cap O_2$</span>. <span lang="zh">所以开集的有限交也开</span>. <span lang="zh">从而此处定义的开集族的确导出了</span> <span class="math math-inline">$\Z$</span> <span lang="zh">上的一个拓扑</span>. <span lang="zh">随后</span>, <span lang="zh">我们注意</span>:</p>
+<p>&amp;emsp;&amp;emsp; <span class="math math-inline">$(\text{A})$</span> <span lang="zh">每个非空的开集都是无界的</span>, <span lang="zh">显然</span>. <br />
+&amp;emsp;&amp;emsp; <span class="math math-inline">$(\text{B})$</span> <span lang="zh">每个</span> <span class="math math-inline">$N_{a,b}$</span> <span lang="zh">都是既开又闭的</span>. <span lang="zh">因为</span> <span class="math math-inline">$N_{a,b} = \mathbb{Z} \setminus \bigcup_{i=1}^{b-1} N_{a+i,b}$</span>, <span lang="zh">这说明</span> <span class="math math-inline">$N_{a,b}$</span> <span lang="zh">是开集的补</span>, <span lang="zh">因而闭</span>.</p>
+<p><span lang="zh">现在我们引出素数</span>. <span lang="zh">对于每个整数</span> <span class="math math-inline">$n \neq 1,-1$</span> <span lang="zh">都有某个素因子</span> <span class="math math-inline">$p$</span> <span lang="zh">使得</span> <span class="math math-inline">$n \in N_{0,p}$</span> <span lang="zh">以及</span> <span class="math math-inline">$\Z \setminus \{\pm1\} = \bigcup_{p \in \PP} N_{0,p}$</span>. <span lang="zh">如果</span> <span class="math math-inline">$\PP$</span> <span lang="zh">是有限的</span>, <span lang="zh">那么根据</span> <span class="math math-inline">$(\text B)$</span>, <span class="math math-inline">$\bigcup_{p \in \PP} N_{0,p}$</span> <span lang="zh">将是有限个闭集的并</span>, <span lang="zh">所以是闭的</span>. <span lang="zh">进而可以导出</span> <span class="math math-inline">$\{\pm1\}$</span> <span lang="zh">是一个开集</span>, <span lang="zh">这与</span> <span class="math math-inline">$(\text A)$</span> <span lang="zh">矛盾</span>, <span lang="zh">证毕</span>.</p>
+<p><span lang="zh">我们回顾证明</span>, <span lang="zh">不难发现核心是用拓扑解释</span> “<span lang="zh">每个整数都有素因子</span>” <span lang="zh">这件事</span>, <span lang="zh">进而</span> <span class="math math-inline">$\bigcup_{p \in \PP} N_{0,p} = \Z \setminus \{\pm1\}$</span> <span lang="zh">在</span> <span class="math math-inline">$\Z$</span> <span lang="zh">上稠密</span>, <span lang="zh">于是</span> <span class="math math-inline">$\PP$</span> <span lang="zh">绝不可能有限</span>. <span lang="zh">此方法实质利用了算术级数的性质</span>, <span lang="zh">而非拓扑内涵</span>. <span lang="zh">所以也可以翻译成不使用拓扑的版本</span>, <span lang="zh">见</span> Idris D. Mercer <span lang="zh">写的</span> <span class="link external"><a href="http://www.idmercer.com/monthly355-356-mercer.pdf" title="On Furstenberg’s Proof of the Infinitude of Primes [http://www.idmercer.com/monthly355-356-mercer.pdf]">On Furstenberg’s Proof of the Infinitude of Primes</a></span>.</p>
 <div class="footnote-definition" id="pearls_pftb-P005_furstenberg">
   <sup class="footnote-definition-label"><a href="#pearls_pftb-P005_furstenberg-back">1</a></sup>
 <p>Furstenberg <span lang="zh">当时是</span> Yeshiva <span lang="zh">大学的本科生</span>, <span lang="zh">其在美国数学月刊上发表了</span> <span class="link external"><a href="https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes" title="“On the infinitude of primes” [https://en.wikipedia.org/wiki/Furstenberg%27s_proof_of_the_infinitude_of_primes]">“On the infinitude of primes”</a></span>, <span lang="zh">这才有了</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/pftb" title="Proofs from THE BOOK [bib/pftb]">Proofs from THE BOOK</a></span> <span lang="zh">对此证明的收录</span>.</p>

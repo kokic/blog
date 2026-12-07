@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>代数学方法 卷一：基础架构</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -176,28 +178,28 @@
   year={2024}
 }
 </code></pre>
-</details></section><section class="block" data-taxon="Axiom"><details ><summary id="data-structure-synthetic-differential-kock-lawvere"><header><h1><span class="taxon">Axiom. </span>Kock–Lawvere <a class="slug" href="https://kokic.github.io/blog/data-structure/synthetic-differential/kock-lawvere">[kock-lawvere]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/data-structure/synthetic-differential/kock-lawvere.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">May 13, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p>$\gdef\spaces#1{~ #1 ~}$
-$\gdef\R{\mathbf{R}}$</p>
-<p><span lang="zh">首先需要强调的是</span>, <span lang="zh">这个公理所涉及到的结构的有效性全都依赖于</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/jin2024topos" title="意象理论讲义 [bib/jin2024topos]"><span lang="zh">意象理论</span></a></span>, <span lang="zh">而相关基础的严格性保证基本上在</span> 1970 <span lang="zh">年之前就已经由</span> <span class="link local"><a href="https://kokic.github.io/blog/person/william-lawvere" title="Francis William Lawvere [person/william-lawvere]">William Lawvere</a></span> <span lang="zh">完工</span>. <span lang="zh">记</span> $\mathcal{E}$ <span lang="zh">是光滑空间之间的光滑映射构成的范畴</span>, <span lang="zh">同时假定</span> $\mathcal{E}$ <span lang="zh">还是笛卡尔闭范畴</span>, <span lang="zh">也就是</span> $\mathcal{E}$ <span lang="zh">中的箭头对笛卡尔积封闭</span>.</p>
-<p><span lang="zh">我们可以从</span> $\mathcal{E}$ <span lang="zh">中选出一条几何直线</span> $R$, <span lang="zh">通过指定</span> $R$ <span lang="zh">上两点</span> $0$ <span lang="zh">和</span> $1$ <span lang="zh">之间的距离作为单位长度来确定其他线段的长度</span>. <span lang="zh">发挥一些古希腊精神</span>, <span lang="zh">线段的移动可以给出</span> $R$ <span lang="zh">上的加法</span>, <span lang="zh">尺规作图所构造的</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/methods-of-algebra-1" title="代数学方法 卷一：基础架构 [bib/methods-of-algebra-1]"><span lang="zh">相似三角形</span></a></span> <span lang="zh">能给出</span> $R$ <span lang="zh">上的乘法</span> $\gamma = \alpha\beta$.</p>
+</details></section><section class="block" data-taxon="Axiom"><details ><summary id="data-structure-synthetic-differential-kock-lawvere"><header><h1><span class="taxon">Axiom. </span>Kock–Lawvere <a class="slug" href="https://kokic.github.io/blog/data-structure/synthetic-differential/kock-lawvere">[kock-lawvere]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/data-structure/synthetic-differential/kock-lawvere.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">May 13, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span>
+<span class="math math-inline">$\gdef\R{\mathbf{R}}$</span></p>
+<p><span lang="zh">首先需要强调的是</span>, <span lang="zh">这个公理所涉及到的结构的有效性全都依赖于</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/jin2024topos" title="意象理论讲义 [bib/jin2024topos]"><span lang="zh">意象理论</span></a></span>, <span lang="zh">而相关基础的严格性保证基本上在</span> 1970 <span lang="zh">年之前就已经由</span> <span class="link local"><a href="https://kokic.github.io/blog/person/william-lawvere" title="Francis William Lawvere [person/william-lawvere]">William Lawvere</a></span> <span lang="zh">完工</span>. <span lang="zh">记</span> <span class="math math-inline">$\mathcal{E}$</span> <span lang="zh">是光滑空间之间的光滑映射构成的范畴</span>, <span lang="zh">同时假定</span> <span class="math math-inline">$\mathcal{E}$</span> <span lang="zh">还是笛卡尔闭范畴</span>, <span lang="zh">也就是</span> <span class="math math-inline">$\mathcal{E}$</span> <span lang="zh">中的箭头对笛卡尔积封闭</span>.</p>
+<p><span lang="zh">我们可以从</span> <span class="math math-inline">$\mathcal{E}$</span> <span lang="zh">中选出一条几何直线</span> <span class="math math-inline">$R$</span>, <span lang="zh">通过指定</span> <span class="math math-inline">$R$</span> <span lang="zh">上两点</span> <span class="math math-inline">$0$</span> <span lang="zh">和</span> <span class="math math-inline">$1$</span> <span lang="zh">之间的距离作为单位长度来确定其他线段的长度</span>. <span lang="zh">发挥一些古希腊精神</span>, <span lang="zh">线段的移动可以给出</span> <span class="math math-inline">$R$</span> <span lang="zh">上的加法</span>, <span lang="zh">尺规作图所构造的</span> <span class="link local"><a href="https://kokic.github.io/blog/bib/methods-of-algebra-1" title="代数学方法 卷一：基础架构 [bib/methods-of-algebra-1]"><span lang="zh">相似三角形</span></a></span> <span lang="zh">能给出</span> <span class="math math-inline">$R$</span> <span lang="zh">上的乘法</span> <span class="math math-inline">$\gamma = \alpha\beta$</span>.</p>
 <p><figure class="typst-block"><img src="https://kokic.github.io/blog/data-structure/synthetic-differential/similar-triangle.svg" class="color-invert"/><figcaption>Methods in Algebra - Volume 1, p. 369</figcaption></figure></p>
-<p><span lang="zh">因此</span> $R$ <span lang="zh">带有交换环结构</span>, <span lang="zh">并且允许经典数学中的对象实数环</span> $\R$ <span lang="zh">成为</span> $R$ <span lang="zh">的模型</span>, <span lang="zh">注意这里我们只能考虑</span> $\R$ <span lang="zh">作为环的部分</span>, <span lang="zh">因为</span> $R$ <span lang="zh">中存在着幂零元</span>.</p>
-<p>Kock–Lawvere <span lang="zh">公理说的是</span>, <span lang="zh">对任意映射</span> $f: D \to R$, <span lang="zh">存在唯一的</span> $a,b \in R$, <span lang="zh">使得</span></p>
-<p>$$ 
+<p><span lang="zh">因此</span> <span class="math math-inline">$R$</span> <span lang="zh">带有交换环结构</span>, <span lang="zh">并且允许经典数学中的对象实数环</span> <span class="math math-inline">$\R$</span> <span lang="zh">成为</span> <span class="math math-inline">$R$</span> <span lang="zh">的模型</span>, <span lang="zh">注意这里我们只能考虑</span> <span class="math math-inline">$\R$</span> <span lang="zh">作为环的部分</span>, <span lang="zh">因为</span> <span class="math math-inline">$R$</span> <span lang="zh">中存在着幂零元</span>.</p>
+<p>Kock–Lawvere <span lang="zh">公理说的是</span>, <span lang="zh">对任意映射</span> <span class="math math-inline">$f: D \to R$</span>, <span lang="zh">存在唯一的</span> <span class="math math-inline">$a,b \in R$</span>, <span lang="zh">使得</span></p>
+<p><span class="math math-display">$$ 
 f(\epsilon) \spaces= a + b \epsilon, \quad \forall \epsilon \in D 
-$$</p>
-<p><span lang="zh">将这里的</span> $a$ <span lang="zh">换成</span> $f(0)$, <span lang="zh">并完全使用量词叙述</span>, <span lang="zh">则是</span></p>
-<p>$$ 
+$$</span></p>
+<p><span lang="zh">将这里的</span> <span class="math math-inline">$a$</span> <span lang="zh">换成</span> <span class="math math-inline">$f(0)$</span>, <span lang="zh">并完全使用量词叙述</span>, <span lang="zh">则是</span></p>
+<p><span class="math math-display">$$ 
 \forall ~ f \in R^D, ~ \exists! ~ b ~ \text{s.t.} ~ \forall ~ d \in D \quad (f(d) = f(0) + b d) 
-$$</p>
+$$</span></p>
 <p><span lang="zh">如果说这个公理的形式还不足以暗示它的目的</span>, <span lang="zh">那么下面这个推论就完全能做到了</span>.</p>
-<section class="block" data-taxon="Corollary"><details ><summary id="data-structure-synthetic-differential-smooths"><header><h1><span class="taxon">Corollary. </span><span lang="zh">所有函数都光滑</span> <a class="slug" href="https://kokic.github.io/blog/data-structure/synthetic-differential/smooths">[smooths]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/data-structure/synthetic-differential/smooths.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">May 13, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p>$\gdef\quads#1{\quad #1 \quad}$
-$\gdef\spaces#1{~ #1 ~}$</p>
-<p><span lang="zh">对任意函数</span> $f:R \rightarrow R$, <span lang="zh">存在唯一的函数</span> $f':R \rightarrow R$ <span lang="zh">满足</span></p>
-<p>$$
+<section class="block" data-taxon="Corollary"><details ><summary id="data-structure-synthetic-differential-smooths"><header><h1><span class="taxon">Corollary. </span><span lang="zh">所有函数都光滑</span> <a class="slug" href="https://kokic.github.io/blog/data-structure/synthetic-differential/smooths">[smooths]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/data-structure/synthetic-differential/smooths.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">May 13, 2024</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\quads#1{\quad #1 \quad}$</span>
+<span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span></p>
+<p><span lang="zh">对任意函数</span> <span class="math math-inline">$f:R \rightarrow R$</span>, <span lang="zh">存在唯一的函数</span> <span class="math math-inline">$f':R \rightarrow R$</span> <span lang="zh">满足</span></p>
+<p><span class="math math-display">$$
 f(x + \varepsilon) \spaces= f(x) + f'(x)\varepsilon,\quad \forall ~ x \in R, ~ \forall ~ \varepsilon \in D
-$$</p>
-<p><span lang="zh">这个通常作为</span> <span class="link local"><a href="https://kokic.github.io/blog/data-structure/synthetic-differential/kock-lawvere" title="Kock–Lawvere [data-structure/synthetic-differential/kock-lawvere]">Kock–Lawvere <span lang="zh">公理</span></a></span> <span lang="zh">的推论出现</span>, <span lang="zh">不过从</span> $\mathcal{E}$ <span lang="zh">的定义来看</span>, <span lang="zh">这才是整套框架真正的目的之一</span>. <span lang="zh">即</span>, <span lang="zh">为全体函数恢复牛顿时期</span> “<span lang="zh">幂零无穷小量</span>” <span lang="zh">计算上的直观</span>, <span lang="zh">而不导致矛盾</span>.</p>
+$$</span></p>
+<p><span lang="zh">这个通常作为</span> <span class="link local"><a href="https://kokic.github.io/blog/data-structure/synthetic-differential/kock-lawvere" title="Kock–Lawvere [data-structure/synthetic-differential/kock-lawvere]">Kock–Lawvere <span lang="zh">公理</span></a></span> <span lang="zh">的推论出现</span>, <span lang="zh">不过从</span> <span class="math math-inline">$\mathcal{E}$</span> <span lang="zh">的定义来看</span>, <span lang="zh">这才是整套框架真正的目的之一</span>. <span lang="zh">即</span>, <span lang="zh">为全体函数恢复牛顿时期</span> “<span lang="zh">幂零无穷小量</span>” <span lang="zh">计算上的直观</span>, <span lang="zh">而不导致矛盾</span>.</p>
 <p><figure class="typst-block"><img src="https://kokic.github.io/blog/data-structure/synthetic-differential/maclaurin.svg" class="color-invert"/></figure></p>
 </details></section><blockquote>
 <p>Axiom is incompatible with the law of excluded middle.

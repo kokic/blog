@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>极坐标出现前人们怎样计算高斯积分</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -155,22 +157,22 @@
 <blockquote>
 <p>M. Rozman, Evaluate Gaussian integral using differentiation under the integral sign, Course notes for Physics 2400 (UConn), Spring 2016.</p>
 </blockquote>
-<p>$\gdef\R{\mathbf{R}}$
-$\gdef\spaces#1{~ #1 ~}$
-$\gdef\d{\operatorname{d}}$</p>
-<p><span lang="zh">核心技巧来自一个函数</span> $F(t)$ <span lang="zh">的构造</span>. <span lang="zh">对</span> $t \in \R$ <span lang="zh">定义如下函数</span></p>
-<p>$$
+<p><span class="math math-inline">$\gdef\R{\mathbf{R}}$</span>
+<span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span>
+<span class="math math-inline">$\gdef\d{\operatorname{d}}$</span></p>
+<p><span lang="zh">核心技巧来自一个函数</span> <span class="math math-inline">$F(t)$</span> <span lang="zh">的构造</span>. <span lang="zh">对</span> <span class="math math-inline">$t \in \R$</span> <span lang="zh">定义如下函数</span></p>
+<p><span class="math math-display">$$
 F(t) \spaces= \int_0^\infty \frac{e^{-t^2(1+x^2)}}{1+x^2} \d x
-$$</p>
-<p><span lang="zh">容易验证</span> $F(t)$ <span lang="zh">满足</span> $F(0)=\frac{\pi}{2}$, $F(\infty) = 0$, <span lang="zh">以及最关键的</span></p>
-<p>$$
+$$</span></p>
+<p><span lang="zh">容易验证</span> <span class="math math-inline">$F(t)$</span> <span lang="zh">满足</span> <span class="math math-inline">$F(0)=\frac{\pi}{2}$</span>, <span class="math math-inline">$F(\infty) = 0$</span>, <span lang="zh">以及最关键的</span></p>
+<p><span class="math math-display">$$
 F'(t) 
 \spaces= \int_0^\infty -2te^{-t^2(1+x^2)} \d x 
 \spaces= -2te^{-t^2} \int_0^\infty e^{-(tx)^2} \d x
-$$</p>
-<p><span lang="zh">记高斯积分为</span> $I$. <span lang="zh">这就有</span> $F'(t) = -2Ie^{-t^2}$, <span lang="zh">此时再求</span> $F'(t)$ <span lang="zh">于</span> $[0, \infty)$, <span lang="zh">上的积分</span>, <span lang="zh">就能得到</span></p>
-<p>$$
+$$</span></p>
+<p><span lang="zh">记高斯积分为</span> <span class="math math-inline">$I$</span>. <span lang="zh">这就有</span> <span class="math math-inline">$F'(t) = -2Ie^{-t^2}$</span>, <span lang="zh">此时再求</span> <span class="math math-inline">$F'(t)$</span> <span lang="zh">于</span> <span class="math math-inline">$[0, \infty)$</span>, <span lang="zh">上的积分</span>, <span lang="zh">就能得到</span></p>
+<p><span class="math math-display">$$
 F(\infty)- F(0) \spaces= -2I \int_0^\infty e^{-t^2} \d t \spaces= -2I^2
-$$</p>
-<p><span lang="zh">于是这给出</span> $I = \frac{\sqrt\pi}2$.</p>
+$$</span></p>
+<p><span lang="zh">于是这给出</span> <span class="math math-inline">$I = \frac{\sqrt\pi}2$</span>.</p>
 </details></section><footer></footer></article></div></body></html>

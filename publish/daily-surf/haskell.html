@@ -2,29 +2,105 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>Draw a Haskell Logo</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><style>/* Alignment */
+mtable.right-align mtd,
+mtable mtd.right-align,
+mtable.left-align mtd.right-align,
+mtable.aligned mtd:nth-child(odd) {
+  justify-items: end;
+  text-align: right;
+}
+mtable.cases mtd,
+mtable.left-align mtd,
+mtable mtd.left-align,
+mtable.aligned mtd:nth-child(even),
+math:is(:not([display])) > mtable.multiline-equation mtd {
+  justify-items: start;
+  text-align: left;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.left-flush {
+  padding-left: 0;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.right-flush {
+  padding-right: 0;
+}
+
+/* Tables */
+mtable {
+  math-style: inherit;
+}
+mtd {
+  math-depth: auto-add;
+  math-style: compact;
+  math-shift: compact;
+}
+
+/* Equations */
+mtable.multiline-equation mtd {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+  padding: 0;
+}
+math > mtable.multiline-equation mtr:not(:last-child) mtd {
+  padding-bottom: 0.5em;
+}
+
+/* Fractions */
+mfrac {
+  padding-inline: 0;
+  margin-inline: 0.1em;
+}
+
+/* Accents */
+mover[accent="true" i] > :first-child {
+  font-feature-settings: "dtls";
+}
+mover.dotted[accent="true" i] > :first-child {
+  font-feature-settings: "dtls" 0;
+}
+
+/* Other rules for scriptlevel, displaystyle and math-shift */
+munder > :nth-child(2),
+munderover > :nth-child(2) {
+  math-shift: compact
+}
+munder[accentunder="true" i] > :not(:first-child),
+mover[accent="true" i] > :not(:first-child) {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+}</style><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -151,81 +227,7 @@
 <theme-option name="printer">printer</theme-option>
 </div></nav>
 
-<article><section class="block" data-taxon=""><details open><summary id="daily-surf-haskell"><header><h1><span class="taxon"></span>Draw a Haskell Logo <a class="slug" href="https://kokic.github.io/blog/daily-surf/haskell">[haskell]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/daily-surf/haskell.typst">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">November 15, 2025</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>/* Alignment */
-mtable.right-align mtd,
-mtable mtd.right-align,
-mtable.left-align mtd.right-align,
-mtable.aligned mtd:nth-child(odd) {
-  justify-items: end;
-  text-align: right;
-}
-mtable.cases mtd,
-mtable.left-align mtd,
-mtable mtd.left-align,
-mtable.aligned mtd:nth-child(even),
-math:is(:not([display])) > mtable.multiline-equation mtd {
-  justify-items: start;
-  text-align: left;
-}
-mtable.cases mtd,
-mtable.aligned mtd,
-mtable mtd.flushed,
-mtable mtd.left-flush {
-  padding-left: 0;
-}
-mtable.cases mtd,
-mtable.aligned mtd,
-mtable mtd.flushed,
-mtable mtd.right-flush {
-  padding-right: 0;
-}
-
-/* Tables */
-mtable {
-  math-style: inherit;
-}
-mtd {
-  math-depth: auto-add;
-  math-style: compact;
-  math-shift: compact;
-}
-
-/* Equations */
-mtable.multiline-equation mtd {
-  math-depth: inherit;
-  math-style: inherit;
-  math-shift: inherit;
-  padding: 0;
-}
-math > mtable.multiline-equation mtr:not(:last-child) mtd {
-  padding-bottom: 0.5em;
-}
-
-/* Fractions */
-mfrac {
-  padding-inline: 0;
-  margin-inline: 0.1em;
-}
-
-/* Accents */
-mover[accent="true" i] > :first-child {
-  font-feature-settings: "dtls";
-}
-mover.dotted[accent="true" i] > :first-child {
-  font-feature-settings: "dtls" 0;
-}
-
-/* Other rules for scriptlevel, displaystyle and math-shift */
-munder > :nth-child(2),
-munderover > :nth-child(2) {
-  math-shift: compact
-}
-munder[accentunder="true" i] > :not(:first-child),
-mover[accent="true" i] > :not(:first-child) {
-  math-depth: inherit;
-  math-style: inherit;
-  math-shift: inherit;
-}</style></head><body><div class="typst-block"><svg style="overflow: visible; width: 15.653114568em; height: 10.806063152em; display: block" viewBox="0 0 172.184260253 118.866694669" width="172.184260253pt" height="118.866694669pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><g><path fill="#5f5087" fill-rule="nonzero" stroke="#5f5087" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(42.519685039)" d="M 0 0l 77.192934097 118.866694669l -48.846477404 -118.866694669l 77.192934097 118.866694669l -105.53939079 -118.866694669h 28.346456693l 48.846477404 118.866694669h 28.346456693"/><path fill="#5f5087" fill-rule="nonzero" stroke="#5f5087" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(42.519685039 59.433347335)" d="M 0 0m 38.596467048 0l -38.596467048 59.433347335l 66.942923741 -59.433347335l -38.596467048 59.433347335l 10.250010355 -59.433347335h 28.346456693l -66.942923741 59.433347335h 28.346456693"/><path fill="#463a62" fill-rule="nonzero" stroke="#463a62" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0l 38.596467048 59.433347335l -10.250010355 -59.433347335l 38.596467048 59.433347335l -66.942923741 -59.433347335h 28.346456693l 10.250010355 59.433347335h 28.346456693"/><path fill="#463a62" fill-rule="nonzero" stroke="#463a62" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(0 59.433347335)" d="M 0 0m 38.596467048 0l -38.596467048 59.433347335l 66.942923741 -59.433347335l -38.596467048 59.433347335l 10.250010355 -59.433347335h 28.346456693l -66.942923741 59.433347335h 28.346456693"/><path fill="#964b90" fill-rule="nonzero" stroke="#964b90" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(103.585835056 28.554551884)" d="M 0 0l 15.438586819 23.773338934l 52.592909244 -23.773338934v 23.773338934l -68.031496063 -23.773338934h 68.031496063l -52.592909244 23.773338934h 52.592909244"/><path fill="#964b90" fill-rule="nonzero" stroke="#964b90" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(128.247252379 66.538803852)" d="M 0 0l 15.438586819 23.773338934l 28.498421055 -23.773338934v 23.773338934l -43.937007874 -23.773338934h 43.937007874l -28.498421055 23.773338934h 28.498421055"/></g></svg></div><block title="Click to expand" close="close" taxon="Source"><pre><code data-lang="typst"><span style="color: #d73948">#</span><span style="color: #d73948">import</span> <span style="color: #198810">"@preview/cetz:0.4.2"</span>
+<article><section class="block" data-taxon=""><details open><summary id="daily-surf-haskell"><header><h1><span class="taxon"></span>Draw a Haskell Logo <a class="slug" href="https://kokic.github.io/blog/daily-surf/haskell">[haskell]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/daily-surf/haskell.typst">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">November 15, 2025</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li></ul></div></header></summary><div class="typst-block"><svg style="overflow: visible; width: 15.653114568em; height: 10.806063152em; display: block" viewBox="0 0 172.184260253 118.866694669" width="172.184260253pt" height="118.866694669pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><g><path fill="#5f5087" fill-rule="nonzero" stroke="#5f5087" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(42.519685039)" d="M 0 0l 77.192934097 118.866694669l -48.846477404 -118.866694669l 77.192934097 118.866694669l -105.53939079 -118.866694669h 28.346456693l 48.846477404 118.866694669h 28.346456693"/><path fill="#5f5087" fill-rule="nonzero" stroke="#5f5087" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(42.519685039 59.433347335)" d="M 0 0m 38.596467048 0l -38.596467048 59.433347335l 66.942923741 -59.433347335l -38.596467048 59.433347335l 10.250010355 -59.433347335h 28.346456693l -66.942923741 59.433347335h 28.346456693"/><path fill="#463a62" fill-rule="nonzero" stroke="#463a62" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0l 38.596467048 59.433347335l -10.250010355 -59.433347335l 38.596467048 59.433347335l -66.942923741 -59.433347335h 28.346456693l 10.250010355 59.433347335h 28.346456693"/><path fill="#463a62" fill-rule="nonzero" stroke="#463a62" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(0 59.433347335)" d="M 0 0m 38.596467048 0l -38.596467048 59.433347335l 66.942923741 -59.433347335l -38.596467048 59.433347335l 10.250010355 -59.433347335h 28.346456693l -66.942923741 59.433347335h 28.346456693"/><path fill="#964b90" fill-rule="nonzero" stroke="#964b90" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(103.585835056 28.554551884)" d="M 0 0l 15.438586819 23.773338934l 52.592909244 -23.773338934v 23.773338934l -68.031496063 -23.773338934h 68.031496063l -52.592909244 23.773338934h 52.592909244"/><path fill="#964b90" fill-rule="nonzero" stroke="#964b90" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(128.247252379 66.538803852)" d="M 0 0l 15.438586819 23.773338934l 28.498421055 -23.773338934v 23.773338934l -43.937007874 -23.773338934h 43.937007874l -28.498421055 23.773338934h 28.498421055"/></g></svg></div><block title="Click to expand" close="close" taxon="Source"><pre><code data-lang="typst"><span style="color: #d73948">#</span><span style="color: #d73948">import</span> <span style="color: #198810">"@preview/cetz:0.4.2"</span>
 
 <span style="color: #d73948">#</span><span style="color: #d73948">import</span> cetz.draw: <span style="color: #d73948">*</span>
 
@@ -327,4 +329,4 @@ mover[accent="true" i] > :not(:first-child) {
   <span style="color: #d73948">let</span> oy <span style="color: #d73948">=</span> <span style="color: #d73948">-</span><span style="color: #b60157">0.42</span> <span style="color: #d73948">-</span> <span style="color: #b60157">0.25</span>
 
   <span style="color: #4b69c6">right-trapezoid</span>((<span style="color: #d73948">-</span> <span style="color: #4b69c6">x</span>(b) <span style="color: #d73948">+</span> ox, <span style="color: #4b69c6">y</span>(b) <span style="color: #d73948">+</span> oy), (<span style="color: #4b69c6">x</span>(b) <span style="color: #d73948">+</span> ox, <span style="color: #d73948">-</span><span style="color: #4b69c6">y</span>(b) <span style="color: #d73948">+</span> oy), <span style="color: #b60157">1.55</span>, fill: equals-color)
-})</code></pre></block></body></details></section><footer></footer></article></div></body></html>
+})</code></pre></block></details></section><footer></footer></article></div></body></html>

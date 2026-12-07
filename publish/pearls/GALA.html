@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>加减乘除不能解二次方程</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -151,16 +153,16 @@
 <theme-option name="printer">printer</theme-option>
 </div><div class="block"><details open=""><summary><h1>Table of Contents</h1></summary><ul class="block"><li class=""><a class="bullet" href="#pearls-GALA:1" title=" [pearls/GALA/:1]">■</a><span class="link local" onclick="window.location.href='#pearls-GALA:1'"><span class="taxon">Proof. </span></span><ul class="block"><li class=""><a class="bullet" href="#pearls-GALA:2" title="$\sqrt{\Delta} \in F$ [pearls/GALA/:2]">■</a><span class="link local" onclick="window.location.href='#pearls-GALA:2'"><span class="taxon">Step 1. </span>$\sqrt{\Delta} \in F$</span></li><li class=""><a class="bullet" href="#pearls-GALA:3" title="$\sqrt{\Delta} \notin F$ [pearls/GALA/:3]">■</a><span class="link local" onclick="window.location.href='#pearls-GALA:3'"><span class="taxon">Step 2. </span>$\sqrt{\Delta} \notin F$</span></li><li class=""><a class="bullet" href="#pearls-GALA:4" title="$t_1^2 - 4t_0$ 不可约 [pearls/GALA/:4]">■</a><span class="link local" onclick="window.location.href='#pearls-GALA:4'"><span class="taxon">Remark. </span>$t_1^2 - 4t_0$ 不可约</span></li></ul></li></ul></details></div></nav>
 
-<article><section class="block" data-taxon="Theorem"><details open><summary id="pearls-GALA"><header><h1><span class="taxon">Theorem. </span><span lang="zh">加减乘除不能解二次方程</span> <a class="slug" href="https://kokic.github.io/blog/pearls/GALA">[GALA]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">October 23, 2021</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p>$\gdef\spaces#1{~ #1 ~}$</p>
+<article><section class="block" data-taxon="Theorem"><details open><summary id="pearls-GALA"><header><h1><span class="taxon">Theorem. </span><span lang="zh">加减乘除不能解二次方程</span> <a class="slug" href="https://kokic.github.io/blog/pearls/GALA">[GALA]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">October 23, 2021</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span></p>
 <p><span lang="zh">只通过系数的加减乘除不能解一般的二次方程</span>, <span lang="zh">换言之</span>, <span lang="zh">二次方程的根不是系数的有理函数</span>.</p>
-<section class="block hide-metadata" data-taxon="Proof"><details open><summary id="pearls-GALA:1"><header><h1><span class="taxon">Proof. </span> <a class="hash" href="#pearls-GALA:1">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p>$k$ <span lang="zh">是域</span>, $k$ <span lang="zh">关于</span> $t_0,t_1$ <span lang="zh">的有理函数域</span> $k(t_0,t_1)$ <span lang="zh">记为</span> $F$. <span lang="zh">下面只需考虑首一多项式</span> $f(x) = x^2 + t_1x + t_0 \in k[x]$ <span lang="zh">且没有重根的情况</span>, <span lang="zh">即</span> $\Delta \ne 0$.</p>
+<section class="block hide-metadata" data-taxon="Proof"><details open><summary id="pearls-GALA:1"><header><h1><span class="taxon">Proof. </span> <a class="hash" href="#pearls-GALA:1">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span class="math math-inline">$k$</span> <span lang="zh">是域</span>, <span class="math math-inline">$k$</span> <span lang="zh">关于</span> <span class="math math-inline">$t_0,t_1$</span> <span lang="zh">的有理函数域</span> <span class="math math-inline">$k(t_0,t_1)$</span> <span lang="zh">记为</span> <span class="math math-inline">$F$</span>. <span lang="zh">下面只需考虑首一多项式</span> <span class="math math-inline">$f(x) = x^2 + t_1x + t_0 \in k[x]$</span> <span lang="zh">且没有重根的情况</span>, <span lang="zh">即</span> <span class="math math-inline">$\Delta \ne 0$</span>.</p>
 <blockquote class="markdown-alert-note">
-<p><span lang="zh">注意</span> $\Delta = t^2 - 4t_0$ <span lang="zh">本身要求了底域特征</span> $\operatorname{char}(k) \ne 2$, <span lang="zh">否则</span> $4 = 0$, $\Delta$ <span lang="zh">必为平方</span>.</p>
+<p><span lang="zh">注意</span> <span class="math math-inline">$\Delta = t^2 - 4t_0$</span> <span lang="zh">本身要求了底域特征</span> <span class="math math-inline">$\operatorname{char}(k) \ne 2$</span>, <span lang="zh">否则</span> <span class="math math-inline">$4 = 0$</span>, <span class="math math-inline">$\Delta$</span> <span lang="zh">必为平方</span>.</p>
 </blockquote>
-<section class="block hide-metadata" data-taxon="Step 1"><details open><summary id="pearls-GALA:2"><header><h1><span class="taxon">Step 1. </span>$\sqrt{\Delta} \in F$ <a class="hash" href="#pearls-GALA:2">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">假设存在</span> $r \in F$ <span lang="zh">使得</span> $f(r) = 0$, <span lang="zh">由</span> Viète <span lang="zh">定理</span> $x_1+x_2 = -t_1$, <span lang="zh">另一个根为</span> $-t_1-r \in F$. <span lang="zh">于是</span></p>
-<p>$$ f(x) \spaces= (x-r)(x+t_1+r) \spaces\in F[x] $$</p>
-<p><span lang="zh">其判别式</span> $\Delta = (x_1-x_2)^2 = (2r+t_1)^2 \in F$ <span lang="zh">是</span> $F$ <span lang="zh">中的平方元</span>. <span lang="zh">另一方面</span>, <span lang="zh">借助</span> Viète <span lang="zh">定理</span>, <span lang="zh">判别式可完全表示为系数的函数</span></p>
-<p>$$
+<section class="block hide-metadata" data-taxon="Step 1"><details open><summary id="pearls-GALA:2"><header><h1><span class="taxon">Step 1. </span>$\sqrt{\Delta} \in F$ <a class="hash" href="#pearls-GALA:2">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">假设存在</span> <span class="math math-inline">$r \in F$</span> <span lang="zh">使得</span> <span class="math math-inline">$f(r) = 0$</span>, <span lang="zh">由</span> Viète <span lang="zh">定理</span> <span class="math math-inline">$x_1+x_2 = -t_1$</span>, <span lang="zh">另一个根为</span> <span class="math math-inline">$-t_1-r \in F$</span>. <span lang="zh">于是</span></p>
+<p><span class="math math-display">$$ f(x) \spaces= (x-r)(x+t_1+r) \spaces\in F[x] $$</span></p>
+<p><span lang="zh">其判别式</span> <span class="math math-inline">$\Delta = (x_1-x_2)^2 = (2r+t_1)^2 \in F$</span> <span lang="zh">是</span> <span class="math math-inline">$F$</span> <span lang="zh">中的平方元</span>. <span lang="zh">另一方面</span>, <span lang="zh">借助</span> Viète <span lang="zh">定理</span>, <span lang="zh">判别式可完全表示为系数的函数</span></p>
+<p><span class="math math-display">$$
 \begin{array}{c|c}
 \begin{aligned}
 \Delta 
@@ -174,15 +176,15 @@ x_1 + x_2 &amp;\spaces= -t_1 \\
 x_1x_2 &amp;\spaces= t_0
 \end{aligned}
 \end{array}
-$$</p>
-<p><span lang="zh">这就表明</span> $t^2 - 4t_0$ <span lang="zh">是</span> $F$ <span lang="zh">中的平方元</span>.</p>
-</details></section><section class="block hide-metadata" data-taxon="Step 2"><details open><summary id="pearls-GALA:3"><header><h1><span class="taxon">Step 2. </span>$\sqrt{\Delta} \notin F$ <a class="hash" href="#pearls-GALA:3">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">由于</span> $F$ <span lang="zh">是有理函数域</span> $k(t_0,t_1)$, <span lang="zh">所以知道一定存在一组关于</span> $t_0,t_1$ <span lang="zh">的互质多项式</span> $p,q \in k[t_0,t_1]$ <span lang="zh">使得</span></p>
-<p>$$ \bigg(\frac{p}{q}\bigg)^2 \spaces= t_1^2 - 4t_0 $$</p>
-<p><span lang="zh">也就是</span> $p^2 = (t_1^2 - 4t_0)q^2$, <span lang="zh">等式两边是</span> $k[t_0,t_1]$ <span lang="zh">中的多项式</span>, <span lang="zh">所以</span> $\Delta$ <span lang="zh">整除</span> $p^2$. <span lang="zh">注意</span> $k[t_0,t_1]$ <span lang="zh">是唯一分解整环</span> UFD, <span lang="zh">此时不可约元一定是素元</span>, <span lang="zh">由</span> $\Delta$ <span lang="zh">是不可约多项式知</span> $\Delta$ <span lang="zh">整除</span> $p$, <span lang="zh">因此存在</span> $p_1 \in k[t_0,t_1] $ <span lang="zh">使得</span> $p = \Delta p_1$. <span lang="zh">代入</span> $p^2 = \Delta q^2$, <span lang="zh">因为</span> $\Delta \ne 0$, <span lang="zh">可在整环中消去</span> $\Delta$, <span lang="zh">得</span></p>
-<p>$$ (\Delta p_1)^2 = \Delta q^2 \spaces\implies \Delta p_1^2 = q^2 $$</p>
-<p><span lang="zh">所以</span> $\Delta$ <span lang="zh">整除</span> $q^2$. <span lang="zh">类似知道</span> $\Delta$ <span lang="zh">整除</span> $q$. <span lang="zh">综上</span>, <span lang="zh">非常数多项式</span> $\Delta$ <span lang="zh">整除</span> $p$ <span lang="zh">且</span> $\Delta$ <span lang="zh">整除</span> $q$, <span lang="zh">但这与</span> $p,q$ <span lang="zh">互质矛盾</span>. <span lang="zh">故</span> $\sqrt{\Delta} \notin F$.</p>
-</details></section><section class="block hide-metadata" data-taxon="Remark"><details open><summary id="pearls-GALA:4"><header><h1><span class="taxon">Remark. </span>$t_1^2 - 4t_0$ 不可约 <a class="hash" href="#pearls-GALA:4">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">如果可约</span>, <span lang="zh">则存在两个一次</span> $k[t_0,t_1]$-<span lang="zh">多项式</span>, <span lang="zh">其乘积为</span> $\Delta$, <span lang="zh">即</span></p>
-<p>$$
+$$</span></p>
+<p><span lang="zh">这就表明</span> <span class="math math-inline">$t^2 - 4t_0$</span> <span lang="zh">是</span> <span class="math math-inline">$F$</span> <span lang="zh">中的平方元</span>.</p>
+</details></section><section class="block hide-metadata" data-taxon="Step 2"><details open><summary id="pearls-GALA:3"><header><h1><span class="taxon">Step 2. </span>$\sqrt{\Delta} \notin F$ <a class="hash" href="#pearls-GALA:3">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">由于</span> <span class="math math-inline">$F$</span> <span lang="zh">是有理函数域</span> <span class="math math-inline">$k(t_0,t_1)$</span>, <span lang="zh">所以知道一定存在一组关于</span> <span class="math math-inline">$t_0,t_1$</span> <span lang="zh">的互质多项式</span> <span class="math math-inline">$p,q \in k[t_0,t_1]$</span> <span lang="zh">使得</span></p>
+<p><span class="math math-display">$$ \bigg(\frac{p}{q}\bigg)^2 \spaces= t_1^2 - 4t_0 $$</span></p>
+<p><span lang="zh">也就是</span> <span class="math math-inline">$p^2 = (t_1^2 - 4t_0)q^2$</span>, <span lang="zh">等式两边是</span> <span class="math math-inline">$k[t_0,t_1]$</span> <span lang="zh">中的多项式</span>, <span lang="zh">所以</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$p^2$</span>. <span lang="zh">注意</span> <span class="math math-inline">$k[t_0,t_1]$</span> <span lang="zh">是唯一分解整环</span> UFD, <span lang="zh">此时不可约元一定是素元</span>, <span lang="zh">由</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">是不可约多项式知</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$p$</span>, <span lang="zh">因此存在</span> <span class="math math-inline">$p_1 \in k[t_0,t_1] $</span> <span lang="zh">使得</span> <span class="math math-inline">$p = \Delta p_1$</span>. <span lang="zh">代入</span> <span class="math math-inline">$p^2 = \Delta q^2$</span>, <span lang="zh">因为</span> <span class="math math-inline">$\Delta \ne 0$</span>, <span lang="zh">可在整环中消去</span> <span class="math math-inline">$\Delta$</span>, <span lang="zh">得</span></p>
+<p><span class="math math-display">$$ (\Delta p_1)^2 = \Delta q^2 \spaces\implies \Delta p_1^2 = q^2 $$</span></p>
+<p><span lang="zh">所以</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$q^2$</span>. <span lang="zh">类似知道</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$q$</span>. <span lang="zh">综上</span>, <span lang="zh">非常数多项式</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$p$</span> <span lang="zh">且</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">整除</span> <span class="math math-inline">$q$</span>, <span lang="zh">但这与</span> <span class="math math-inline">$p,q$</span> <span lang="zh">互质矛盾</span>. <span lang="zh">故</span> <span class="math math-inline">$\sqrt{\Delta} \notin F$</span>.</p>
+</details></section><section class="block hide-metadata" data-taxon="Remark"><details open><summary id="pearls-GALA:4"><header><h1><span class="taxon">Remark. </span>$t_1^2 - 4t_0$ 不可约 <a class="hash" href="#pearls-GALA:4">[#]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/pearls/GALA.md">[edit]</a></h1><div class="metadata"><ul></ul></div></header></summary><p><span lang="zh">如果可约</span>, <span lang="zh">则存在两个一次</span> <span class="math math-inline">$k[t_0,t_1]$</span>-<span lang="zh">多项式</span>, <span lang="zh">其乘积为</span> <span class="math math-inline">$\Delta$</span>, <span lang="zh">即</span></p>
+<p><span class="math math-display">$$
 \begin{aligned}
 \Delta 
 &amp;\spaces= (\alpha_1 t_0 + \alpha_2 t_1 + \alpha_3)(\beta_1 t_0 + \beta_2 t_1 + \beta_3) \\
@@ -190,9 +192,9 @@ $$</p>
 &amp;\kern{1.8em} (\alpha_1\beta_3 + \alpha_3\beta_1)t_0 + (\alpha_2\beta_3 + \alpha_3\beta_2)t_1 + \alpha_3\beta_3 \\
 &amp;\spaces= t_1^2 - 4t_0
 \end{aligned}
-$$</p>
+$$</span></p>
 <p><span lang="zh">于是系数必须满足以下方程组</span></p>
-<p>$$
+<p><span class="math math-display">$$
 \begin{equation*}
 \begin{align}
 \alpha_1\beta_1 &amp;\spaces= 0 \\
@@ -203,14 +205,14 @@ $$</p>
 \alpha_3\beta_3 &amp;\spaces= 0
 \end{align}
 \end{equation*}
-$$</p>
-<p><span lang="zh">公式</span> $(1)$ <span lang="zh">表明</span> $\alpha_1, \beta_1$ <span lang="zh">中必有一个是</span> $0$. <span lang="zh">讨论之</span>:</p>
+$$</span></p>
+<p><span lang="zh">公式</span> <span class="math math-inline">$(1)$</span> <span lang="zh">表明</span> <span class="math math-inline">$\alpha_1, \beta_1$</span> <span lang="zh">中必有一个是</span> <span class="math math-inline">$0$</span>. <span lang="zh">讨论之</span>:</p>
 <ul>
-<li><span lang="zh">若</span> $\alpha_1 = 0$, $(3)$ <span lang="zh">化简为</span> $\alpha_2\beta_1 = 0$, <span lang="zh">而</span> $(2)$ <span lang="zh">推出</span> $\alpha_2 \ne 0$, <span lang="zh">故只能是</span> $\beta_1 = 0$, <span lang="zh">代入</span> $(4)$ <span lang="zh">得</span> $0 = -4$, <span lang="zh">矛盾</span>.</li>
-<li><span lang="zh">若</span> $\beta_1 = 0$, $(3)$ <span lang="zh">化简为</span> $\alpha_1\beta_2 = 0$, <span lang="zh">而</span> $(2)$ <span lang="zh">推出</span> $\beta_2 \ne 0$, <span lang="zh">故只能是</span> $\alpha_1 = 0$. <span lang="zh">代入</span> $(4)$ <span lang="zh">得</span> $0 = -4$, <span lang="zh">矛盾</span>.</li>
+<li><span lang="zh">若</span> <span class="math math-inline">$\alpha_1 = 0$</span>, <span class="math math-inline">$(3)$</span> <span lang="zh">化简为</span> <span class="math math-inline">$\alpha_2\beta_1 = 0$</span>, <span lang="zh">而</span> <span class="math math-inline">$(2)$</span> <span lang="zh">推出</span> <span class="math math-inline">$\alpha_2 \ne 0$</span>, <span lang="zh">故只能是</span> <span class="math math-inline">$\beta_1 = 0$</span>, <span lang="zh">代入</span> <span class="math math-inline">$(4)$</span> <span lang="zh">得</span> <span class="math math-inline">$0 = -4$</span>, <span lang="zh">矛盾</span>.</li>
+<li><span lang="zh">若</span> <span class="math math-inline">$\beta_1 = 0$</span>, <span class="math math-inline">$(3)$</span> <span lang="zh">化简为</span> <span class="math math-inline">$\alpha_1\beta_2 = 0$</span>, <span lang="zh">而</span> <span class="math math-inline">$(2)$</span> <span lang="zh">推出</span> <span class="math math-inline">$\beta_2 \ne 0$</span>, <span lang="zh">故只能是</span> <span class="math math-inline">$\alpha_1 = 0$</span>. <span lang="zh">代入</span> <span class="math math-inline">$(4)$</span> <span lang="zh">得</span> <span class="math math-inline">$0 = -4$</span>, <span lang="zh">矛盾</span>.</li>
 </ul>
-<p><span lang="zh">所以假设的两个一次多项式不存在</span>, $t_1^2 - 4t_0$ <span lang="zh">不可约</span>.</p>
+<p><span lang="zh">所以假设的两个一次多项式不存在</span>, <span class="math math-inline">$t_1^2 - 4t_0$</span> <span lang="zh">不可约</span>.</p>
 <blockquote class="markdown-alert-note">
-<p><span lang="zh">这个论证实际上不必如此繁琐</span>, <span lang="zh">可直接把</span> $\Delta$ <span lang="zh">看成关于</span> $t_0$ <span lang="zh">的一次多项式</span> $t_1^2-4t_0\in k[t_1][t_0]$, <span lang="zh">它对</span> $t_0$ <span lang="zh">是一次的</span>, <span lang="zh">因此在这个环里已经不可约</span>.</p>
+<p><span lang="zh">这个论证实际上不必如此繁琐</span>, <span lang="zh">可直接把</span> <span class="math math-inline">$\Delta$</span> <span lang="zh">看成关于</span> <span class="math math-inline">$t_0$</span> <span lang="zh">的一次多项式</span> <span class="math math-inline">$t_1^2-4t_0\in k[t_1][t_0]$</span>, <span lang="zh">它对</span> <span class="math math-inline">$t_0$</span> <span lang="zh">是一次的</span>, <span lang="zh">因此在这个环里已经不可约</span>.</p>
 </blockquote>
 </details></section></details></section></details></section><footer></footer></article></div></body></html>

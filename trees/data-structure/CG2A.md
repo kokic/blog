@@ -6,7 +6,7 @@ author: [kokic](/trees/kokic.md)
 taxon: definition
 ---
 
-[*](_lib/chroma.typ#:shared)
+[\*](_lib/chroma.typ#:shared)
 
 图的染色多项式最早是由 [George. D. Birkhoff](/person/george-david-birkhoff) 为了解决四色问题而提出的, 当然我们现在知道他并没有完全成功, 就如同 [Kummer](/person/ernst-kummer) 的理想理论之于费马大定理. 
 

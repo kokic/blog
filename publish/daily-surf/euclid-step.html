@@ -2,29 +2,31 @@
 <html lang="en-US"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width"><title>辗转相除法步数估计</title><link rel="icon" href="https://kokic.github.io/blog/assets/favicon.ico" /><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="https://kokic.github.io/blog/main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 <!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
-<script src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
+    const options = {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
         { left: "\\(", right: "\\)", display: false },
         { left: "\\[", right: "\\]", display: true },
       ],
+      macros: {},
       trust: true,
       strict: false,
       throwOnError: false,
       minRuleThickness: 0.05,
-    });
+    };
+    document.querySelectorAll(".math.math-inline, .math.math-display")
+      .forEach(element => renderMathInElement(element, options));
   });
-</script>
-<link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
+</script><link rel="stylesheet" href="https://kokic.github.io/blog/main.css"><style>
 @media only screen and (min-width: 1000px) {
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
@@ -151,16 +153,16 @@
 <theme-option name="printer">printer</theme-option>
 </div></nav>
 
-<article><section class="block" data-taxon=""><details open><summary id="daily-surf-euclid-step"><header><h1><span class="taxon"></span><span lang="zh">辗转相除法步数估计</span> <a class="slug" href="https://kokic.github.io/blog/daily-surf/euclid-step">[euclid-step]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/daily-surf/euclid-step.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">June 10, 2021</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p>$\gdef\spaces#1{~ #1 ~}$</p>
-<p>1844 <span lang="zh">年</span>, 49 <span lang="zh">岁的法国数学家</span> <span class="link external"><a href="https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9" title="Gabriel Lamé [https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9]">Gabriel Lamé</a></span> <span lang="zh">发现</span>, <span lang="zh">设</span> $a,b$ <span lang="zh">两数辗转相除至余数为零所用步数为</span> $n$, <span lang="zh">则</span></p>
-<p>$$ n \spaces\le 1 + \log_\phi \min(a,b) $$</p>
-<p><span lang="zh">其中</span> $\phi = \frac{1+\sqrt5}{2}$ <span lang="zh">为黄金分割</span>. <span lang="zh">当然</span>, <span lang="zh">这也给出用递归实现</span> $\gcd$ <span lang="zh">函数的时间复杂度</span>. <span lang="zh">如今认为</span>, <span lang="zh">此结果标志着计算复杂度理论的开始</span>.</p>
-<p><span lang="zh">我们首先来证明</span> $n\le\log_\phi\sqrt{5}\min(a,b)$.
-<span lang="zh">不妨设</span> $a\gt b$, <span lang="zh">于是有</span> $a=qb+r_1,r_{k-1}=q_kr_k+r_{k+1}$, <span lang="zh">其中</span> $1\le k\le n-1$, <span lang="zh">显然一定有</span> $r_n=0$.
-<span lang="zh">还注意</span> $r_k$ <span lang="zh">依次递减且有</span> $r_k-r_{k+1}\ge1$, <span lang="zh">则</span> $r_{k-1}=q_kr_k+r_{k+1}\ge r_k+r_{k+1}$.
-<span lang="zh">将下标取反</span> $(s_k=r_{n-k})$ <span lang="zh">即</span> $s_{k+1}\ge s_k+s_{k-1}$. <span lang="zh">故考虑</span> Fibonacci <span lang="zh">数列</span> $F_n$, <span lang="zh">知</span> $s_k\ge F_k$, <span lang="zh">即</span> $b\ge F_n$, <span lang="zh">又</span> $F_n \sim \frac{\phi^n}{\sqrt5}$, <span lang="zh">证毕</span>.</p>
+<article><section class="block" data-taxon=""><details open><summary id="daily-surf-euclid-step"><header><h1><span class="taxon"></span><span lang="zh">辗转相除法步数估计</span> <a class="slug" href="https://kokic.github.io/blog/daily-surf/euclid-step">[euclid-step]</a><a class="edit" href="https://github.com/kokic/blog/tree/master/trees/daily-surf/euclid-step.md">[edit]</a></h1><div class="metadata"><ul><li class="meta-item">June 10, 2021</li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/kokic" title="Kokic Liu [kokic]">kokic</a></span></li><li class="meta-item"><span class="link local"><a href="https://kokic.github.io/blog/pearls/index" title="Pearls [pearls/index]">Pearls</a></span></li></ul></div></header></summary><p><span class="math math-inline">$\gdef\spaces#1{~ #1 ~}$</span></p>
+<p>1844 <span lang="zh">年</span>, 49 <span lang="zh">岁的法国数学家</span> <span class="link external"><a href="https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9" title="Gabriel Lamé [https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9]">Gabriel Lamé</a></span> <span lang="zh">发现</span>, <span lang="zh">设</span> <span class="math math-inline">$a,b$</span> <span lang="zh">两数辗转相除至余数为零所用步数为</span> <span class="math math-inline">$n$</span>, <span lang="zh">则</span></p>
+<p><span class="math math-display">$$ n \spaces\le 1 + \log_\phi \min(a,b) $$</span></p>
+<p><span lang="zh">其中</span> <span class="math math-inline">$\phi = \frac{1+\sqrt5}{2}$</span> <span lang="zh">为黄金分割</span>. <span lang="zh">当然</span>, <span lang="zh">这也给出用递归实现</span> <span class="math math-inline">$\gcd$</span> <span lang="zh">函数的时间复杂度</span>. <span lang="zh">如今认为</span>, <span lang="zh">此结果标志着计算复杂度理论的开始</span>.</p>
+<p><span lang="zh">我们首先来证明</span> <span class="math math-inline">$n\le\log_\phi\sqrt{5}\min(a,b)$</span>.
+<span lang="zh">不妨设</span> <span class="math math-inline">$a\gt b$</span>, <span lang="zh">于是有</span> <span class="math math-inline">$a=qb+r_1,r_{k-1}=q_kr_k+r_{k+1}$</span>, <span lang="zh">其中</span> <span class="math math-inline">$1\le k\le n-1$</span>, <span lang="zh">显然一定有</span> <span class="math math-inline">$r_n=0$</span>.
+<span lang="zh">还注意</span> <span class="math math-inline">$r_k$</span> <span lang="zh">依次递减且有</span> <span class="math math-inline">$r_k-r_{k+1}\ge1$</span>, <span lang="zh">则</span> <span class="math math-inline">$r_{k-1}=q_kr_k+r_{k+1}\ge r_k+r_{k+1}$</span>.
+<span lang="zh">将下标取反</span> <span class="math math-inline">$(s_k=r_{n-k})$</span> <span lang="zh">即</span> <span class="math math-inline">$s_{k+1}\ge s_k+s_{k-1}$</span>. <span lang="zh">故考虑</span> Fibonacci <span lang="zh">数列</span> <span class="math math-inline">$F_n$</span>, <span lang="zh">知</span> <span class="math math-inline">$s_k\ge F_k$</span>, <span lang="zh">即</span> <span class="math math-inline">$b\ge F_n$</span>, <span lang="zh">又</span> <span class="math math-inline">$F_n \sim \frac{\phi^n}{\sqrt5}$</span>, <span lang="zh">证毕</span>.</p>
 <p><span lang="zh">现在</span>, <span lang="zh">注意到此估计与待证估计之差为</span></p>
-<p>$$
+<p><span class="math math-display">$$
 \begin{aligned}
 \log_{\phi}\sqrt5-1 \
 &amp;\spaces= \dfrac{\log\sqrt5}{\log\dfrac{1+\sqrt5}{2}}-1 \\ 
@@ -168,12 +170,12 @@
 &amp;\spaces\lt 2\cdot\dfrac{\log5}{\log5}-1 \\ 
 &amp;\spaces= 1
 \end{aligned}
-$$</p>
-<p><span lang="zh">其中最后一个不等号是因为</span>, <span lang="zh">根据基本不等式</span> $1+\sqrt5 \ge 2\cdot5^{1/4}$, <span lang="zh">于是</span></p>
-<p>$$
+$$</span></p>
+<p><span lang="zh">其中最后一个不等号是因为</span>, <span lang="zh">根据基本不等式</span> <span class="math math-inline">$1+\sqrt5 \ge 2\cdot5^{1/4}$</span>, <span lang="zh">于是</span></p>
+<p><span class="math math-display">$$
 \log(1+\sqrt5) - \log2 
 \spaces\gt\log(2\cdot5^{1/4})-\log2 
 \spaces=\tfrac{1}{4}\log5
-$$</p>
-<p><span lang="zh">故</span> $n \le \log_{\phi}b+1$.</p>
+$$</span></p>
+<p><span lang="zh">故</span> <span class="math math-inline">$n \le \log_{\phi}b+1$</span>.</p>
 </details></section><footer></footer></article></div></body></html>
